@@ -61,8 +61,13 @@ class KotlinMultiplatformSourceSetsScope(
     private val extension: KotlinMultiplatformExtension,
     private val set: NamedDomainObjectContainer<KotlinSourceSet>
 ) : KotlinSourceSetsScope(p, set) {
+    private val desktopSources = mutableMapOf<String, NativeSourceSetReference>()
+    private val nativeParents = mutableListOf<() -> Unit>()
+
     val commonMain: KotlinSourceSet by lazy { with(extension) { set.commonMain.get() } }
     val commonTest: KotlinSourceSet by lazy { with(extension) { set.commonTest.get() } }
+    val cppMain: KotlinSourceSet by lazy { p.getCppMain(set) }
+    val cinteropMain: KotlinSourceSet by lazy { set.maybeCreate("cinteropMain") }
     val nativeMain = NativeSourceSetReference { set.maybeCreate("nativeMain") }
     val nativeTest = NativeSourceSetReference { set.maybeCreate("nativeTest") }
     val nativeDesktopMain = NativeSourceSetReference { set.maybeCreate("nativeDesktopMain") }
@@ -94,7 +99,6 @@ class KotlinMultiplatformSourceSetsScope(
     val wasmJsMain: KotlinSourceSet by lazy { with(extension) { set.wasmJsMain.get() } }
     val wasmJsTest: KotlinSourceSet by lazy { with(extension) { set.wasmJsTest.get() } }
 
-    private val desktopSources = mutableMapOf<String, NativeSourceSetReference>()
     val windowsMain = desktopSource("windowsMain")
     val windowsTest = desktopSource("windowsTest")
     val linuxMain = desktopSource("linuxMain")
@@ -102,10 +106,18 @@ class KotlinMultiplatformSourceSetsScope(
     val macosMain = desktopSource("macosMain")
     val macosTest = desktopSource("macosTest")
 
-    private val nativeParents = mutableListOf<() -> Unit>()
+    val skikoMain: KotlinSourceSet by lazy { set.maybeCreate("skikoMain") }
+    val skikoTest: KotlinSourceSet by lazy { set.maybeCreate("skikoTest") }
+    val jvmMain: KotlinSourceSet by lazy { set.maybeCreate("jvmMain") }
+    val jvmTest: KotlinSourceSet by lazy { set.maybeCreate("jvmTest") }
+    val clientMain: KotlinSourceSet by lazy { set.maybeCreate("clientMain") }
+    val clientTest: KotlinSourceSet by lazy { set.maybeCreate("clientTest") }
+    val posixMain: KotlinSourceSet by lazy { set.maybeCreate("posixMain") }
+    val posixTest: KotlinSourceSet by lazy { set.maybeCreate("posixTest") }
+    val pcMain: KotlinSourceSet by lazy { set.maybeCreate("pcMain") }
+    val pcTest: KotlinSourceSet by lazy { set.maybeCreate("pcTest") }
 
-    private fun desktopSource(name: String): NativeSourceSetReference =
-        NativeSourceSetReference { set.getByName(name) }.also { desktopSources[name] = it }
+    private fun desktopSource(name: String): NativeSourceSetReference = NativeSourceSetReference { set.getByName(name) }.also { desktopSources[name] = it }
 
     operator fun NativeSourceSetReference.invoke(vararg parents: KotlinSourceSet, block: KotlinSourceSet.() -> Unit = {}) {
         actions += {
@@ -149,17 +161,6 @@ class KotlinMultiplatformSourceSetsScope(
             if (harmonyTest.actions.isNotEmpty()) harmonyTest.sourceSet
         }
     }
-
-    val skikoMain: KotlinSourceSet by lazy { set.maybeCreate("skikoMain") }
-    val skikoTest: KotlinSourceSet by lazy { set.maybeCreate("skikoTest") }
-    val jvmMain: KotlinSourceSet by lazy { set.maybeCreate("jvmMain") }
-    val jvmTest: KotlinSourceSet by lazy { set.maybeCreate("jvmTest") }
-    val clientMain: KotlinSourceSet by lazy { set.maybeCreate("clientMain") }
-    val clientTest: KotlinSourceSet by lazy { set.maybeCreate("clientTest") }
-    val posixMain: KotlinSourceSet by lazy { set.maybeCreate("posixMain") }
-    val posixTest: KotlinSourceSet by lazy { set.maybeCreate("posixTest") }
-    val pcMain: KotlinSourceSet by lazy { set.maybeCreate("pcMain") }
-    val pcTest: KotlinSourceSet by lazy { set.maybeCreate("pcTest") }
 }
 
 open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExtension>() {
@@ -446,7 +447,6 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             val target = extension.targets.getByName("ohosArm64") as KotlinNativeTarget
             interopSettings.harmonySettings.configure(target)
             harmonyBlocks.forEach { it(target) }
-            registerHarmonyCpp(target, interopSettings.harmonySettings.sources)
             (harmonyApplicationOptions ?: if (hasHarmonyApplication) HarmonyApplicationTemplate() else null)?.let { options ->
                 val napi = options.napiModule.ifBlank { "${uniqueSafeName}_napi" }
                 require(napi.matches(Regex("[A-Za-z_][A-Za-z0-9_]*"))) { "Set a valid harmonyApplication.napiModule" }
@@ -571,7 +571,6 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                 }.forEach { target ->
                     target.ios()
                     interopSettings.iosSettings.configureCpp(target)
-                    registerIosCpp(target, interopSettings.iosSettings.sources)
 
                     // https://youtrack.jetbrains.com/issue/KT-80715
                     if (buildDefaults.platform == BuildPlatform.Mac &&
@@ -832,6 +831,8 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
         val lightweightNativeTests = findProperty("rachel.repository.lightweightNativeTests") == true
         extension.targets.withType(KotlinNativeTarget::class.java).configureEach {
             if (!harmony.has("rachel.harmony.konanData") || name == "ohosArm64") configureSourceSetCInterops(this)
+            if (iosTarget && konanTarget.family == Family.IOS) registerIosCpp(this, interopSettings.iosSettings.sources)
+            if (harmonyTarget && name == "ohosArm64") registerHarmonyCpp(this, interopSettings.harmonySettings.sources)
             if (lightweightNativeTests && konanTarget.name in setOf("mingw_x64", "linux_x64", "macos_arm64", "macos_x64")) {
                 binaries.withType(TestExecutable::class.java).configureEach {
                     debuggable = false
@@ -841,7 +842,8 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             }
         }
         if (!harmony.has("rachel.harmony.konanData")) {
-            registerDesktopNative(desktopNativeKMPSourceDir, "desktopJar", interopSettings.desktopSources())
+            val desktopMain = extension.targets.findByName("desktop")?.compilations?.findByName("main")
+            registerDesktopNative(desktopNativeKMPSourceDir, "desktopJar", interopSettings.desktopSources(), desktopMain?.let { inheritedCppSource(it) })
             if (nativeDesktopTargetsEnabled) {
                 interopSettings.configureNative(extension)
                 registerNativeCpp(extension, interopSettings.nativeSettings::resolveSources)

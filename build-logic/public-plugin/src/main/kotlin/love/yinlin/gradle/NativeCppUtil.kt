@@ -1,45 +1,82 @@
 package love.yinlin.gradle
 
 import love.yinlin.gradle.task.BuildNativeCppTask
+import org.gradle.api.NamedDomainObjectContainer
 import org.gradle.api.Project
 import org.gradle.api.file.Directory
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.kotlin.dsl.named
 import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.withType
+import org.jetbrains.kotlin.gradle.ExternalKotlinTargetApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.plugin.KotlinCompilation
+import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
+import org.jetbrains.kotlin.gradle.plugin.ide.IdeMultiplatformImport
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.targets.native.internal.KotlinNativeDownloadTask
 import org.jetbrains.kotlin.konan.target.HostManager
 import java.io.File
 
+@OptIn(ExternalKotlinTargetApi::class)
+internal fun Project.getCppMain(sourceSets: NamedDomainObjectContainer<KotlinSourceSet>): KotlinSourceSet {
+    val sourceSet = sourceSets.maybeCreate("cppMain").apply {
+        dependsOn(sourceSets.getByName("commonMain"))
+        kotlin.setSrcDirs(emptyList<String>())
+        kotlin.exclude("**")
+        resources.setSrcDirs(emptyList<String>())
+    }
+    val directory = file("src/cppMain")
+    val harmonyMirror = gradle.parent != null && gradle.extensions.extraProperties.has("rachel.harmony.projects")
+    if (directory.isDirectory && !harmonyMirror) {
+        IdeMultiplatformImport.instance(this).registerImportAction {
+            // The IDE reads the source roots. The exclusion above keeps their contents out of compilation.
+            sourceSet.kotlin.srcDir(directory)
+        }
+    }
+    return sourceSet
+}
+
+internal fun Project.inheritedCppSource(compilation: KotlinCompilation<*>): File? {
+    if (compilation.allKotlinSourceSets.none { it.name == "cppMain" }) return null
+    return file("src/cppMain/cpp").takeIf { it.isDirectory && !it.resolve("native.ignore").exists() }
+}
+
 internal fun Project.registerNativeCpp(extension: KotlinMultiplatformExtension, sharedSources: () -> List<Directory>) {
     val desktopSources = file("src/nativeDesktopMain/cpp")
-    val source = if (desktopSources.resolve("CMakeLists.txt").isFile) desktopSources else file("src/nativeMain/cpp")
-    val platformDirectories = listOf("windowsMain", "linuxMain", "macosMain").map { file("src/$it/cpp") }
-    require(platformDirectories.none { it.isDirectory }) { "Place Native C/C++ sources in src/nativeDesktopMain/cpp or src/nativeMain/cpp and select platform sources in CMakeLists.txt" }
-    if (!source.resolve("CMakeLists.txt").isFile || source.resolve("native.ignore").exists()) return
+    val legacySource = if (desktopSources.resolve("CMakeLists.txt").isFile) desktopSources else file("src/nativeMain/cpp")
     val sourceDirectories by lazy { sharedSources().map { it.asFile } }
     extension.targets.withType<KotlinNativeTarget>().configureEach {
         if (konanTarget.name !in setOf("mingw_x64", "linux_x64", "macos_arm64")) return@configureEach
         val compilation = compilations.getByName("main")
-        if (compilation.allKotlinSourceSets.none { it.name == "nativeDesktopMain" || it.name == "nativeMain" }) return@configureEach
-        registerCmakeCpp(this, source, sourceDirectories)
+        val targetSource = file("src/${compilation.defaultSourceSet.name}/cpp")
+        val platformSource = targetSource.takeIf { it.resolve("CMakeLists.txt").isFile || it.resolve("native.ignore").exists() } ?: legacySource.takeIf {
+            compilation.allKotlinSourceSets.any { it.name == "nativeDesktopMain" || it.name == "nativeMain" }
+        }
+        registerSourceSetCpp(this, platformSource, { sourceDirectories })
     }
 }
 
 internal fun Project.registerIosCpp(target: KotlinNativeTarget, sources: Set<String>) {
-    val source = file("src/iosMain/cpp")
-    if (!source.resolve("CMakeLists.txt").isFile || source.resolve("native.ignore").exists()) return
-    registerCmakeCpp(target, source, sources.map(::file)) {
+    registerSourceSetCpp(target, file("src/iosMain/cpp"), { sources.map(::file) }) {
         cmakeOptions.add("CMAKE_OSX_DEPLOYMENT_TARGET" to buildDefaults.ios.target)
     }
 }
 
 internal fun Project.registerHarmonyCpp(target: KotlinNativeTarget, sources: Set<String>) {
-    val source = file("src/harmonyMain/cpp")
+    registerSourceSetCpp(target, file("src/harmonyMain/cpp"), { sources.map(::file) })
+}
+
+private fun Project.registerSourceSetCpp(
+    target: KotlinNativeTarget,
+    platformSource: File?,
+    sharedSources: () -> List<File>,
+    configure: BuildNativeCppTask.() -> Unit = {}
+) {
+    val inherited = inheritedCppSource(target.compilations.getByName("main"))
+    val source = platformSource?.takeIf { it.resolve("CMakeLists.txt").isFile || it.resolve("native.ignore").exists() } ?: inherited ?: return
     if (!source.resolve("CMakeLists.txt").isFile || source.resolve("native.ignore").exists()) return
-    registerCmakeCpp(target, source, sources.map(::file))
+    registerCmakeCpp(target, source, (listOfNotNull(inherited) + sharedSources()).distinct().filter { it != source }, configure)
 }
 
 private fun Project.registerCmakeCpp(target: KotlinNativeTarget, source: File, sharedSources: List<File> = emptyList(), configure: BuildNativeCppTask.() -> Unit = {}) {

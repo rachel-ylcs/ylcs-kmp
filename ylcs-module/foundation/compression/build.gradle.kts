@@ -33,9 +33,9 @@ rachel {
                 )
             }
 
-            nativeMain(commonMain)
+            cinteropMain(commonMain)
 
-            appleMain(nativeMain)
+            appleMain(cinteropMain)
 
             jvmMain(commonMain)
 
@@ -53,9 +53,9 @@ rachel {
 
             wasmJsMain(webMain)
 
-            windowsMain(nativeMain)
+            windowsMain(cinteropMain)
 
-            linuxMain(nativeMain)
+            linuxMain(cinteropMain)
 
             macosMain(appleMain)
         }

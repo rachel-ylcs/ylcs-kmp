@@ -17,15 +17,6 @@ rachel {
         harmonyTarget = true
         webNodeJs = true
 
-        interop {
-            ios {
-                sources("src/nativeMain/cpp")
-            }
-            harmony {
-                sources("src/nativeMain/cpp")
-            }
-        }
-
         sources {
             commonMain {
                 lib(
@@ -50,7 +41,7 @@ rachel {
 
             desktopMain(jvmMain)
 
-            nativeMain(commonMain)
+            nativeMain(cppMain)
 
             iosMain(nativeMain)
 

@@ -61,8 +61,13 @@ commonMain {
 | Compose 界面资源 | 模块的 `composeResources` 与所选平台分发配置 |
 | 原生内嵌资源 | `src/<源集>/resources/` 自动收集，`resources {}` 可配置压缩。详见[内嵌资源](../native/resources.md)。 |
 | Native CInterop | `src/<源集>/cinterop/*.def`，按目标的主编译源集解析 |
+| 多个源集共用 C/C++ | 让各消费源集继承 `cppMain`，共享文件放在 `src/cppMain/cpp` 和 `src/cppMain/cinterop` |
 | 对已有绑定添加 C/C++ 配置 | `interop {}`，细节见[平台与 FFI](../module/platform.md) |
 | 本地运行、调试和工作目录 | `runs {}` |
 | 发布文件、目录与任务聚合 | `artifacts {}`，详见[产物与发布](artifacts.md) |
 
 完整的共享源集和 API 约定见[源集与 API](../module/sourcesets.md)。
+
+`cppMain` 只承载共享 C/C++ 源码和 CInterop 定义。IDEA 同步时，模板把现有的 `src/cppMain` 导入为 IDEA 源码目录。预置源集 `cinteropMain` 用于多个 Kotlin/Native 目标共用的 Kotlin 互操作实现。模块通过 `cinteropMain(cppMain)` 接入共享 C/C++ 与 CInterop 定义，并显式声明哪些目标继承它。Desktop JVM 的 JNI 实现放在 `desktopMain`。
+
+模板按主编译的继承关系注册 `.def`。有平台专用 CMake 入口时，模板通过 `RACHEL_CPP_SOURCE_DIRS` 将共享目录交给该入口。否则，模板以共享目录中的 `CMakeLists.txt` 为入口。只有一个源集使用的 C/C++ 和 `.def` 继续放在该源集目录下。

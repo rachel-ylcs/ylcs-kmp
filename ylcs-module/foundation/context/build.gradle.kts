@@ -31,9 +31,7 @@ rachel {
                 )
             }
 
-            skikoMain(commonMain)
-
-            iosMain(skikoMain)
+            iosMain(commonMain)
 
             harmonyMain(commonMain) {
                 lib(
@@ -42,15 +40,15 @@ rachel {
                 )
             }
 
-            desktopMain(skikoMain)
+            desktopMain(commonMain)
 
-            webMain(skikoMain)
+            webMain(commonMain)
 
             jsMain(webMain)
 
             wasmJsMain(webMain)
 
-            nativeDesktopMain(skikoMain)
+            nativeDesktopMain(commonMain)
         }
     }
 }

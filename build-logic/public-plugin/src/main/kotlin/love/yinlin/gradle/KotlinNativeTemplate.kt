@@ -15,6 +15,8 @@ class KotlinNativeSourceSetsScope(
     set: NamedDomainObjectContainer<KotlinSourceSet>
 ) : KotlinSourceSetsScope(p, set) {
     val commonMain: KotlinSourceSet by lazy { with(extension) { set.commonMain.get() } }
+    val cppMain: KotlinSourceSet by lazy { p.getCppMain(set) }
+    val cinteropMain: KotlinSourceSet by lazy { set.maybeCreate("cinteropMain") }
     val nativeMain: KotlinSourceSet by lazy { with(extension) { set.nativeMain.get() } }
     val nativeTest: KotlinSourceSet by lazy { with(extension) { set.nativeTest.get() } }
     val nativeDesktopMain: KotlinSourceSet by lazy { set.maybeCreate("nativeDesktopMain") }

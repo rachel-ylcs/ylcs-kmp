@@ -143,8 +143,8 @@ internal class RepositoryEnvironmentCheck(private val settings: Settings, privat
 
         // # 7 : Submodules
         for ((name, relative) in listOf(
-            "MMKV 子模块" to "ylcs-module/foundation/kv/src/nativeMain/cpp/mmkv/Core/CMakeLists.txt",
-            "miniaudio 子模块" to "ylcs-module/compose/components/media/src/nativeMain/cpp/miniaudio/miniaudio.c"
+            "MMKV 子模块" to "ylcs-module/foundation/kv/src/cppMain/cpp/mmkv/Core/CMakeLists.txt",
+            "miniaudio 子模块" to "ylcs-module/compose/components/media/src/cppMain/cpp/miniaudio/miniaudio.c"
         )) {
             val source = settings.settingsDir.resolve(relative)
             report(name, source.takeIf { it.isFile }?.parentFile?.absolutePath, "缺少 ${source.absolutePath}；执行 git submodule update --init --recursive", false)

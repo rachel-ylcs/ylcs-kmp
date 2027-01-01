@@ -17,15 +17,6 @@ rachel {
         nativeDesktopTarget = true
         harmonyTarget = true
 
-        interop {
-            desktop {
-                cpp("src/nativeDesktopMain/cpp")
-            }
-            harmony {
-                sources("src/nativeDesktopMain/cpp")
-            }
-        }
-
         sources {
             commonMain {
                 lib(
@@ -43,9 +34,9 @@ rachel {
 
             iosMain(commonMain)
 
-            harmonyMain(commonMain)
+            harmonyMain(cppMain)
 
-            pcMain(commonMain)
+            pcMain(cppMain)
 
             desktopMain(pcMain) {
                 lib(projects.ylcsModule.platform.libloader)

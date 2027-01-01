@@ -33,8 +33,8 @@ build-ios: &build-ios
   - *build-client
   - 'ylcs-module/**/appleMain/**'
   - 'ylcs-module/**/iosMain/**'
-  - 'ylcs-module/**/src/nativeMain/{kotlin,resources,composeResources,cinterop}/**'
-  - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain,nativeMain/cpp}/**'
+  - 'ylcs-module/**/src/{nativeMain,cinteropMain}/{kotlin,resources,composeResources,cinterop}/**'
+  - 'ylcs-module/compose/components/media/src/{audioBackendMain,audioInteropMain,cppMain}/**'
   - 'ylcs-app/app/**/appleMain/**'
   - 'ylcs-app/app/**/iosMain/**'
   - 'ylcs-app/app/**/src/nativeMain/{kotlin,resources,composeResources,cinterop}/**'
@@ -43,14 +43,14 @@ build-desktop: &build-desktop
   - *build-client
   - 'ylcs-module/**/jvmMain/**'
   - 'ylcs-module/**/desktopMain/**'
-  - 'ylcs-module/compose/components/media/src/{audioMain,pcMain,nativeMain/cpp}/**'
+  - 'ylcs-module/compose/components/media/src/{audioBackendMain,pcMain,cppMain/cpp}/**'
   - 'ylcs-app/app/**/jvmMain/**'
   - 'ylcs-app/app/**/desktopMain/**'
   - 'ylcs-app/desktop-app/**'
 build-nativeDesktop: &build-nativeDesktop
   - *build-client
-  - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
-  - 'ylcs-module/**/src/{nativeMain,nativeDesktopMain,pcMain,skikoMain,posixMain,appleMain,nativeExceptionMain,windowsMain,linuxMain,macosMain}/**'
+  - 'ylcs-module/compose/components/media/src/{audioBackendMain,audioInteropMain,cppMain}/**'
+  - 'ylcs-module/**/src/{nativeMain,cinteropMain,nativeDesktopMain,pcMain,skikoMain,posixMain,appleMain,nativeExceptionMain,windowsMain,linuxMain,macosMain}/**'
   - 'ylcs-module/foundation/network/src/cioMain/**'
   - 'ylcs-app/app/**/src/{nativeMain,nativeDesktopMain,pcMain,skikoMain,posixMain,appleMain,windowsMain,linuxMain,macosMain}/**'
   - 'ylcs-adaptation/**'
@@ -74,7 +74,7 @@ build-server: &build-server
   - 'ylcs-app/server/**'
 build-modManager: &build-modManager
   - *build-common
-  - 'ylcs-module/**/nativeMain/**'
+  - 'ylcs-module/**/{nativeMain,cinteropMain}/**'
   - 'ylcs-module/**/src/{nativeDesktopMain,nativeExceptionMain}/**'
   - 'ylcs-module/**/pcMain/**'
   - 'ylcs-module/**/skikoMain/**'
@@ -93,7 +93,7 @@ build-harmony: &build-harmony
   - *build-common
   - 'ylcs-module/**/harmonyMain/**'
   - 'ylcs-module/**/src/harmonyMain/**'
-  - 'ylcs-module/**/src/nativeMain/**'
+  - 'ylcs-module/**/src/{nativeMain,cinteropMain}/**'
   - 'ylcs-module/foundation/exception/src/nativeExceptionMain/**'
   - 'ylcs-module/foundation/network/src/cioMain/**'
   - 'ylcs-module/**/harmonyTest/**'
@@ -140,8 +140,8 @@ test-jvm: &test-jvm
   - 'ylcs-module/**/src/{jvmMain,jvmTest}/**'
 test-native: &test-native
   - *test-common
-  - 'ylcs-module/**/src/{nativeMain,nativeTest}/**'
-  - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
+  - 'ylcs-module/**/src/{nativeMain,cinteropMain,nativeTest}/**'
+  - 'ylcs-module/compose/components/media/src/{audioBackendMain,audioInteropMain,cppMain}/**'
 test-nativeDesktop: &test-nativeDesktop
   - 'native-compose/upstream/**'
   - 'native-compose/gradle/**'
@@ -165,7 +165,7 @@ test-ios: &test-ios
 test-desktop: &test-desktop
   - *test-jvm
   - *test-skiko
-  - 'ylcs-module/compose/components/media/src/{audioMain,pcMain,nativeMain/cpp}/**'
+  - 'ylcs-module/compose/components/media/src/{audioBackendMain,pcMain,cppMain/cpp}/**'
   - 'ylcs-module/**/src/{desktopMain,desktopTest,main,test}/**'
 test-js: &test-js
   - *test-web

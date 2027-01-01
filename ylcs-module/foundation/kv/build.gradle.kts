@@ -16,15 +16,6 @@ rachel {
         nativeDesktopTarget = true
         harmonyTarget = true
 
-        interop {
-            desktop {
-                cpp("src/nativeMain/cpp")
-            }
-            harmony {
-                sources("src/nativeMain/cpp")
-            }
-        }
-
         sources {
             commonMain {
                 lib(
@@ -47,7 +38,7 @@ rachel {
                 )
             }
 
-            desktopMain(commonMain) {
+            desktopMain(cppMain) {
                 lib(projects.ylcsModule.platform.libloader)
             }
 
@@ -57,11 +48,11 @@ rachel {
 
             wasmJsMain(webMain)
 
-            nativeMain(commonMain)
+            cinteropMain(cppMain)
 
-            nativeDesktopMain(nativeMain)
+            nativeDesktopMain(cinteropMain)
 
-            harmonyMain(nativeMain)
+            harmonyMain(cinteropMain)
         }
     }
 }

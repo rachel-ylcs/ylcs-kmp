@@ -1,0 +1,8 @@
+headers = live_photo.h
+headerFilter = live_photo.h
+package = love.yinlin.compose.image.livephoto.interop
+staticLibraries = librachel_live_photo.a
+linkerOpts.mingw = -lmfplat -lmfuuid -lole32
+linkerOpts.linux = -lstdc++ -ldl
+linkerOpts.osx = -lc++ -framework AVFoundation -framework Foundation -framework CoreMedia -framework CoreVideo -framework CoreGraphics
+linkerOpts.ohos = -lc++ -lavimage_generator -lavmetadata_extractor -lnative_media_core -lpixelmap

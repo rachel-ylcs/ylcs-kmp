@@ -19,17 +19,28 @@ import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.plugin.KotlinBasePlugin
 import org.jetbrains.kotlin.gradle.targets.native.internal.KotlinNativeDownloadTask
+import java.io.File
 
 private const val NativeUsage = "rachel-desktop-native"
 private const val NativeResourcesProperty = "compose.application.resources.dir"
 
-internal fun Project.registerDesktopNative(source: Directory, jarTaskName: String, additionalSources: List<String> = emptyList()) {
+internal fun Project.registerDesktopNative(
+    platformSource: Directory,
+    jarTaskName: String,
+    additionalSources: List<String> = emptyList(),
+    inheritedSource: File? = null
+) {
     if (isDokkaBuild) return
+    val source = if (inheritedSource != null && inheritedSource.resolve("CMakeLists.txt").isFile &&
+        !platformSource.file("CMakeLists.txt").asFile.isFile && !platformSource.file("native.ignore").asFile.exists()) {
+        layout.projectDirectory.dir(inheritedSource.relativeTo(projectDir).invariantSeparatorsPath)
+    }
+    else platformSource
     val hasNativeSources = source.file("CMakeLists.txt").asFile.isFile && !source.file("native.ignore").asFile.exists()
     val toolchain = if (hasNativeSources && buildDefaults.platform == BuildPlatform.Windows) windowsDesktopNativeHome() else null
     val producer = tasks.register<BuildDesktopNativeTask>("buildDesktopNative") {
         inputDir.set(source)
-        additionalSourceDirs.from(additionalSources.map(::file))
+        additionalSourceDirs.from((listOfNotNull(inheritedSource) + additionalSources.map(::file)).distinct().filter { it != source.asFile })
         if (toolchain != null) {
             val (home, prepare) = toolchain
             nativeHome.set(home)

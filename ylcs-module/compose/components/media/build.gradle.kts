@@ -22,15 +22,6 @@ rachel {
         nativeDesktopTarget = true
         harmonyTarget = true
 
-        interop {
-            desktop {
-                cpp("src/nativeMain/cpp")
-            }
-            ios {
-                sources("src/nativeMain/cpp")
-            }
-        }
-
         sources {
             commonTest {
                 lib(
@@ -59,10 +50,11 @@ rachel {
                 )
             }
 
-            val audioMain by create(commonMain)
-            val nativeAudioMain by create(audioMain)
+            val audioBackendMain by create(cppMain)
 
-            iosMain(nativeAudioMain)
+            val audioInteropMain by create(audioBackendMain)
+
+            iosMain(audioInteropMain)
 
             harmonyMain(commonMain) {
                 lib(
@@ -72,13 +64,13 @@ rachel {
                 )
             }
 
-            pcMain(audioMain)
+            pcMain(audioBackendMain)
 
             desktopMain(pcMain) {
                 lib(projects.ylcsModule.platform.libloader)
             }
 
-            nativeDesktopMain(pcMain, nativeAudioMain)
+            nativeDesktopMain(pcMain, audioInteropMain)
 
             webMain(commonMain) {
                 lib(projects.ylcsModule.compose.platformView)
@@ -88,23 +80,27 @@ rachel {
 
             wasmJsMain(webMain)
         }
-    }
-}
 
-val winrtSdk = tasks.register<PrepareNuGetPackageTask>("prepareWinRtSdk") {
-    packageId.set("Microsoft.Windows.SDK.CPP")
-    packageVersion.set(libs.versions.windowsSdkCpp)
-}
-val winrtArchive = winrtSdk.flatMap { it.archive }
-tasks.withType<BuildDesktopNativeTask>().configureEach {
-    if (nativePlatform.get() == BuildPlatform.Windows) {
-        dependsOn(winrtSdk)
-        inputs.file(winrtArchive)
-        cmakeOptions.add(winrtArchive.map { "RACHEL_WINRT_SDK_ARCHIVE" to it.asFile.invariantSeparatorsPath })
+        actions {
+            val winrtSdk = tasks.register<PrepareNuGetPackageTask>("prepareWinRtSdk") {
+                packageId.set("Microsoft.Windows.SDK.CPP")
+                packageVersion.set(libs.versions.windowsSdkCpp)
+            }
+            val winrtArchive = winrtSdk.flatMap { it.archive }
+
+            tasks.withType<BuildDesktopNativeTask>().configureEach {
+                if (nativePlatform.get() == BuildPlatform.Windows) {
+                    dependsOn(winrtSdk)
+                    inputs.file(winrtArchive)
+                    cmakeOptions.add(winrtArchive.map { "RACHEL_WINRT_SDK_ARCHIVE" to it.asFile.invariantSeparatorsPath })
+                }
+            }
+
+            tasks.withType<BuildNativeCppTask>().matching { it.name == "buildWindowsNative" }.configureEach {
+                dependsOn(winrtSdk)
+                inputs.file(winrtArchive)
+                cmakeOptions.add(winrtArchive.map { "RACHEL_WINRT_SDK_ARCHIVE" to it.asFile.invariantSeparatorsPath })
+            }
+        }
     }
-}
-tasks.withType<BuildNativeCppTask>().matching { it.name == "buildWindowsNative" }.configureEach {
-    dependsOn(winrtSdk)
-    inputs.file(winrtArchive)
-    cmakeOptions.add(winrtArchive.map { "RACHEL_WINRT_SDK_ARCHIVE" to it.asFile.invariantSeparatorsPath })
 }

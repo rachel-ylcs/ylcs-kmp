@@ -1,12 +1,12 @@
 [submodule "mmkv"]
-	path = ylcs-module/foundation/kv/src/nativeMain/cpp/mmkv
+	path = ylcs-module/foundation/kv/src/cppMain/cpp/mmkv
 	url = https://github.com/Tencent/MMKV.git
 [submodule "miniaudio"]
-	path = ylcs-module/compose/components/media/src/nativeMain/cpp/miniaudio
+	path = ylcs-module/compose/components/media/src/cppMain/cpp/miniaudio
 	url = https://github.com/mackron/miniaudio.git
 [submodule "mariadb-connector-c"]
-	path = ylcs-module/cs/mysql-client/src/nativeMain/cpp/mariadb-connector-c
+	path = ylcs-module/cs/mysql-client/src/cppMain/cpp/mariadb-connector-c
 	url = https://github.com/mariadb-corporation/mariadb-connector-c.git
 [submodule "mysql-aws-lc"]
-	path = ylcs-module/cs/mysql-client/src/nativeMain/cpp/aws-lc
+	path = ylcs-module/cs/mysql-client/src/cppMain/cpp/aws-lc
 	url = https://github.com/aws/aws-lc.git
