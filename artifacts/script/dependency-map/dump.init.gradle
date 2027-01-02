@@ -1,0 +1,101 @@
+import groovy.json.JsonOutput
+import org.gradle.api.artifacts.result.ResolvedDependencyResult
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
+
+gradle.projectsEvaluated {
+    def root = gradle.rootProject
+    def dirPath = System.getProperty("dump.dir")
+    if (dirPath == null) throw new IllegalStateException("Set -Ddump.dir=...")
+    def outDir = new File(dirPath)
+    outDir.mkdirs()
+    def only = System.getProperty("dump.projects")
+    def onlySet = only == null ? null : only.split(",") as Set
+
+    def dumpTasks = []
+    root.allprojects.each { p ->
+        if (p.path == ":") return
+        if (onlySet != null && !onlySet.contains(p.path)) return
+        def t = p.tasks.register("dumpDepsForGraph") {
+            doLast {
+                def result = [path: p.path, name: p.name, configs: [:], errors: [], allConfigurations: p.configurations.names as List]
+                def configs = p.configurations.findAll { c ->
+                    c.canBeResolved &&
+                        (c.name == "compileClasspath" || c.name.endsWith("CompileKlibraries") || c.name.endsWith("CompileClasspath")) &&
+                        !c.name.contains("Test") &&
+                        !c.name.startsWith("test") &&
+                        !c.name.contains("Benchmark") &&
+                        !c.name.contains("Dev") &&
+                        !c.name.startsWith("metadata") &&
+                        !c.name.endsWith("MainCompileClasspath") &&
+                        !c.name.startsWith("harmonyTooling")
+                }.sort { it.name }
+                configs.each { c ->
+                    try {
+                        def rr = c.incoming.resolutionResult
+                        def nodes = [:]
+                        def edges = []
+                        def unresolved = []
+                        def rootKey = "root"
+                        nodes[rootKey] = [id: rootKey, kind: "root"]
+                        def queue = new ArrayDeque()
+                        def visited = new HashSet()
+                        def rootComp = rr.root
+                        queue.add(rootComp)
+                        visited.add(rootComp.id)
+                        def compKey = { comp ->
+                            def cid = comp.id
+                            if (cid instanceof ProjectComponentIdentifier) return "project:" + cid.projectPath
+                            if (cid instanceof ModuleComponentIdentifier) return "maven:" + cid.group + ":" + cid.module + ":" + cid.version
+                            return "other:" + cid.displayName
+                        }
+                        def addNode = { comp, key ->
+                            def cid = comp.id
+                            if (cid instanceof ProjectComponentIdentifier) {
+                                nodes[key] = [id: key, kind: "project", path: cid.projectPath]
+                            } else if (cid instanceof ModuleComponentIdentifier) {
+                                nodes[key] = [id: key, kind: "external", group: cid.group, module: cid.module, version: cid.version.toString()]
+                            } else {
+                                nodes[key] = [id: key, kind: "other", label: cid.displayName]
+                            }
+                        }
+                        def edgeSeen = new HashSet()
+                        while (!queue.isEmpty()) {
+                            def comp = queue.removeFirst()
+                            def fromKey = comp == rootComp ? rootKey : compKey(comp)
+                            if (fromKey != rootKey && !nodes.containsKey(fromKey)) addNode(comp, fromKey)
+                            comp.dependencies.each { dep ->
+                                if (dep instanceof ResolvedDependencyResult) {
+                                    def sel = dep.selected
+                                    def toKey = compKey(sel)
+                                    if (!edgeSeen.add(fromKey + "->" + toKey)) return
+                                    if (!nodes.containsKey(toKey)) addNode(sel, toKey)
+                                    edges.add([fromKey, toKey, fromKey == rootKey])
+                                    if (visited.add(sel.id)) {
+                                        queue.add(sel)
+                                    }
+                                } else if (dep instanceof UnresolvedDependencyResult) {
+                                    unresolved.add(dep.requested.displayName)
+                                }
+                            }
+                        }
+                        result.configs[c.name] = [nodes: nodes, edges: edges, unresolved: unresolved]
+                    } catch (Throwable e) {
+                        result.errors.add([configuration: c.name, error: e.getClass().name + ": " + e.message])
+                    }
+                }
+                def fileName = p.path.replace(":", "_").replaceFirst("^_", "") + ".json"
+                def f = new File(outDir, fileName)
+                f.setText(JsonOutput.toJson(result), "UTF-8")
+                println "DUMP ${p.path}: configs=${result.configs.size()} errors=${result.errors.size()}"
+            }
+        }
+        dumpTasks.add(t)
+    }
+    root.tasks.register("dumpDependencyGraph") {
+        group = "help"
+        description = "Dump resolved compile classpath graphs of all projects"
+        dependsOn(dumpTasks)
+    }
+}
