@@ -9,7 +9,7 @@ import love.yinlin.compose.game.drawer.LayerType
 import love.yinlin.compose.game.traits.Layer
 import love.yinlin.compose.game.visible.InteractTipArea
 import love.yinlin.data.rachel.rhyme.RhymeDifficulty
-import love.yinlin.media.AudioPlayer
+import love.yinlin.foundation.media.AudioPlayer
 
 // 时刻层
 @Stable

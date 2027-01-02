@@ -36,10 +36,10 @@ import love.yinlin.data.music.MusicInfo
 import love.yinlin.exception.catchingError
 import love.yinlin.lang.then
 import love.yinlin.foundation.text.facade.MediaDuration
-import love.yinlin.media.buildAudioPlayer
-import love.yinlin.media.lyrics.LyricsEngine
-import love.yinlin.media.lyrics.LyricsEngineHost
-import love.yinlin.media.lyrics.LyricsEngineType
+import love.yinlin.foundation.media.buildAudioPlayer
+import love.yinlin.foundation.media.lyrics.LyricsEngine
+import love.yinlin.foundation.media.lyrics.LyricsEngineHost
+import love.yinlin.foundation.media.lyrics.LyricsEngineType
 import kotlin.time.Duration.Companion.milliseconds
 
 @Stable

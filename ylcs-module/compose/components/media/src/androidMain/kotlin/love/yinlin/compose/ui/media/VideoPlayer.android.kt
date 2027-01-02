@@ -23,7 +23,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import love.yinlin.coroutines.mainContext
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.media.FfmpegRenderersFactory
+import love.yinlin.foundation.media.FfmpegRenderersFactory
 
 @OptIn(UnstableApi::class)
 private class AndroidVideoController(context: PlatformContext, topBar: VideoActionBar.Factory, bottomBar: VideoActionBar.Factory) : VideoController(topBar, bottomBar) {

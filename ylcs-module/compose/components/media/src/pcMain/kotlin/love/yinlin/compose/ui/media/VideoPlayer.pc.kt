@@ -1,7 +1,7 @@
 package love.yinlin.compose.ui.media
 
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.media.PCVideoController
+import love.yinlin.foundation.media.PCVideoController
 
 actual fun buildVideoController(
     context: PlatformContext,

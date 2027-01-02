@@ -27,8 +27,8 @@ import love.yinlin.compose.ui.input.Switch
 import love.yinlin.compose.ui.layout.ReorderingColumn
 import love.yinlin.compose.ui.node.condition
 import love.yinlin.compose.ui.text.SimpleEllipsisText
-import love.yinlin.media.lyrics.FloatingLyrics
-import love.yinlin.media.lyrics.LyricsEngineConfig
+import love.yinlin.foundation.media.lyrics.FloatingLyrics
+import love.yinlin.foundation.media.lyrics.LyricsEngineConfig
 import love.yinlin.startup.StartupMusicPlayer
 
 @Composable

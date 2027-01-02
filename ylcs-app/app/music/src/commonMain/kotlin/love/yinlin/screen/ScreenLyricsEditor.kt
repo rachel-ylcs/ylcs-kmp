@@ -44,7 +44,7 @@ import love.yinlin.foundation.text.facade.MediaDuration
 import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.foundation.parser.lrc.LrcLine
 import love.yinlin.foundation.parser.lrc.LrcMetadata
-import love.yinlin.media.buildAudioPlayer
+import love.yinlin.foundation.media.buildAudioPlayer
 import kotlin.time.Duration.Companion.milliseconds
 
 @Stable

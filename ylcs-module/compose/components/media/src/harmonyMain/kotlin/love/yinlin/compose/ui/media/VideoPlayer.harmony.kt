@@ -13,7 +13,7 @@ import love.yinlin.coroutines.mainImmediateContext
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.media.HarmonyPlayback
+import love.yinlin.foundation.media.HarmonyPlayback
 import org.jetbrains.skia.Image
 import org.jetbrains.skia.Paint
 import org.jetbrains.skia.Rect

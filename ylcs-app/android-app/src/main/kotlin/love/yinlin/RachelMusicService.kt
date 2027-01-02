@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import love.yinlin.exception.cleaning
-import love.yinlin.media.MusicService
-import love.yinlin.media.lyrics.FloatingLyrics
+import love.yinlin.foundation.media.MusicService
+import love.yinlin.foundation.media.lyrics.FloatingLyrics
 import love.yinlin.startup.StartupMusicPlayer
 import kotlin.reflect.KClass
 

@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import love.yinlin.app
 import love.yinlin.lang.then
-import love.yinlin.media.lyrics.LyricsEngineConfig
+import love.yinlin.foundation.media.lyrics.LyricsEngineConfig
 
 @Composable
 actual fun ScreenLyricsSettings.PlatformContent() {

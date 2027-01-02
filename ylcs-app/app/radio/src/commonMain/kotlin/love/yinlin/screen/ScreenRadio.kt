@@ -58,7 +58,7 @@ import love.yinlin.serialization.parseJsonValue
 import love.yinlin.foundation.text.facade.MediaDuration
 import love.yinlin.serialization.toJsonString
 import love.yinlin.foundation.fs.File
-import love.yinlin.media.buildAudioPlayer
+import love.yinlin.foundation.media.buildAudioPlayer
 import love.yinlin.time.StandardFormatter
 import love.yinlin.tpl.radio.RadioAPI
 import kotlin.time.Duration.Companion.seconds

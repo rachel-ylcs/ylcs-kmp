@@ -4,15 +4,15 @@
 #include <vector>
 
 extern "C" {
-    JNIEXPORT jlong JNICALL Java_love_yinlin_media_SoundNative_create(JNIEnv *, jobject) {
+    JNIEXPORT jlong JNICALL Java_love_yinlin_foundation_media_SoundNative_create(JNIEnv *, jobject) {
         return reinterpret_cast<jlong>(rachel_sound_create());
     }
 
-    JNIEXPORT void JNICALL Java_love_yinlin_media_SoundNative_release(JNIEnv *, jobject, jlong handle) {
+    JNIEXPORT void JNICALL Java_love_yinlin_foundation_media_SoundNative_release(JNIEnv *, jobject, jlong handle) {
         rachel_sound_release(reinterpret_cast<void *>(handle));
     }
 
-    JNIEXPORT jboolean JNICALL Java_love_yinlin_media_SoundNative_addPath(JNIEnv *env, jobject, jlong handle, jbyteArray path) {
+    JNIEXPORT jboolean JNICALL Java_love_yinlin_foundation_media_SoundNative_addPath(JNIEnv *env, jobject, jlong handle, jbyteArray path) {
         if (!path) return JNI_FALSE;
         try {
             const auto size = env->GetArrayLength(path);
@@ -24,7 +24,7 @@ extern "C" {
         catch (...) { return JNI_FALSE; }
     }
 
-    JNIEXPORT jboolean JNICALL Java_love_yinlin_media_SoundNative_addBytes(JNIEnv *env, jobject, jlong handle, jbyteArray data) {
+    JNIEXPORT jboolean JNICALL Java_love_yinlin_foundation_media_SoundNative_addBytes(JNIEnv *env, jobject, jlong handle, jbyteArray data) {
         if (!data) return JNI_FALSE;
         try {
             const auto size = env->GetArrayLength(data);
@@ -37,7 +37,7 @@ extern "C" {
         catch (...) { return JNI_FALSE; }
     }
 
-    JNIEXPORT jboolean JNICALL Java_love_yinlin_media_SoundNative_play(JNIEnv *, jobject, jlong handle, jint index) {
+    JNIEXPORT jboolean JNICALL Java_love_yinlin_foundation_media_SoundNative_play(JNIEnv *, jobject, jlong handle, jint index) {
         return rachel_sound_play(reinterpret_cast<void *>(handle), index) ? JNI_TRUE : JNI_FALSE;
     }
 }

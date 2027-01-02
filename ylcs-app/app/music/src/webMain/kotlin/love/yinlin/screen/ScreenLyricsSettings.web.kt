@@ -2,7 +2,7 @@ package love.yinlin.screen
 
 import androidx.compose.runtime.Composable
 import love.yinlin.app
-import love.yinlin.media.lyrics.LyricsEngineConfig
+import love.yinlin.foundation.media.lyrics.LyricsEngineConfig
 
 @Composable
 actual fun ScreenLyricsSettings.PlatformContent() { }

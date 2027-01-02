@@ -3,7 +3,7 @@ package love.yinlin.compose.game.plugin
 import androidx.compose.runtime.Stable
 import love.yinlin.compose.game.Engine
 import love.yinlin.foundation.fs.File
-import love.yinlin.media.SoundPlayer
+import love.yinlin.foundation.media.SoundPlayer
 import kotlin.reflect.KClass
 
 @Stable

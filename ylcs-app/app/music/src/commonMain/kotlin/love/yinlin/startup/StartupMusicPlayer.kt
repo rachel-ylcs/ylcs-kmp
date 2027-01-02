@@ -28,12 +28,12 @@ import love.yinlin.foundation.AsyncStartup
 import love.yinlin.foundation.AsyncStartupFactory
 import love.yinlin.foundation.StartupID
 import love.yinlin.foundation.StartupPool
-import love.yinlin.media.MediaMetadataFetcher
-import love.yinlin.media.MusicPlayerListener
-import love.yinlin.media.buildMusicPlayer
-import love.yinlin.media.lyrics.FloatingLyrics
-import love.yinlin.media.lyrics.LyricsEngine
-import love.yinlin.media.lyrics.LyricsEngineHost
+import love.yinlin.foundation.media.MediaMetadataFetcher
+import love.yinlin.foundation.media.MusicPlayerListener
+import love.yinlin.foundation.media.buildMusicPlayer
+import love.yinlin.foundation.media.lyrics.FloatingLyrics
+import love.yinlin.foundation.media.lyrics.LyricsEngine
+import love.yinlin.foundation.media.lyrics.LyricsEngineHost
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.abs
 

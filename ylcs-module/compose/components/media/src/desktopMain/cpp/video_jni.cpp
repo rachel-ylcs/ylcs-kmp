@@ -1,7 +1,7 @@
 #include "media_jni.h"
 
 extern "C" {
-    JNIEXPORT jlong JNICALL Java_love_yinlin_media_VideoNative_createPlayer(JNIEnv *env, jobject, jobject callback) {
+    JNIEXPORT jlong JNICALL Java_love_yinlin_foundation_media_VideoNative_createPlayer(JNIEnv *env, jobject, jobject callback) {
         if (!callback) return 0;
         JavaVM *vm = nullptr;
         if (env->GetJavaVM(&vm) != JNI_OK) return 0;
@@ -21,11 +21,11 @@ extern "C" {
         return reinterpret_cast<jlong>(rachel_video_create(JvmAudioCallbacks::notify, JvmAudioCallbacks::destroy, listener));
     }
 
-    JNIEXPORT jboolean JNICALL Java_love_yinlin_media_VideoNative_mute(JNIEnv *, jobject, jlong handle, jlong revision) {
+    JNIEXPORT jboolean JNICALL Java_love_yinlin_foundation_media_VideoNative_mute(JNIEnv *, jobject, jlong handle, jlong revision) {
         return rachel_video_mute(reinterpret_cast<void *>(handle), revision);
     }
 
-    JNIEXPORT jboolean JNICALL Java_love_yinlin_media_VideoNative_readInfo(JNIEnv *env, jobject, jlong handle, jlong revision, jlongArray output) {
+    JNIEXPORT jboolean JNICALL Java_love_yinlin_foundation_media_VideoNative_readInfo(JNIEnv *env, jobject, jlong handle, jlong revision, jlongArray output) {
         if (!output || env->GetArrayLength(output) < 3) return JNI_FALSE;
         RachelVideoFrameInfo info {};
         if (!rachel_video_info(reinterpret_cast<void *>(handle), revision, &info)) return JNI_FALSE;
@@ -34,7 +34,7 @@ extern "C" {
         return env->ExceptionCheck() ? JNI_FALSE : JNI_TRUE;
     }
 
-    JNIEXPORT jboolean JNICALL Java_love_yinlin_media_VideoNative_copyFrame(JNIEnv *, jobject, jlong handle, jlong revision, jlong pixels, jlong capacity, jint width, jint height) {
+    JNIEXPORT jboolean JNICALL Java_love_yinlin_foundation_media_VideoNative_copyFrame(JNIEnv *, jobject, jlong handle, jlong revision, jlong pixels, jlong capacity, jint width, jint height) {
         return rachel_video_copy_frame(reinterpret_cast<void *>(handle), revision, reinterpret_cast<void *>(pixels), capacity, width, height) ? JNI_TRUE : JNI_FALSE;
     }
 }

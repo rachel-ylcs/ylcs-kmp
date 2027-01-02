@@ -18,10 +18,10 @@ import love.yinlin.exception.catchingError
 import love.yinlin.web.dom.createElement
 import love.yinlin.lang.raw
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.media.WebMediaSource
-import love.yinlin.media.clearWebMedia
-import love.yinlin.media.mediaErrorMessage
-import love.yinlin.media.mediaMilliseconds
+import love.yinlin.foundation.media.WebMediaSource
+import love.yinlin.foundation.media.clearWebMedia
+import love.yinlin.foundation.media.mediaErrorMessage
+import love.yinlin.foundation.media.mediaMilliseconds
 import org.w3c.dom.HTMLVideoElement
 import kotlin.js.ExperimentalWasmJsInterop
 

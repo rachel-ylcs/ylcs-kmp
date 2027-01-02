@@ -14,8 +14,8 @@ import love.yinlin.data.config.FontScaleConfig
 import love.yinlin.data.bilibili.BilibiliUserInfo
 import love.yinlin.data.douyin.DouyinUserInfo
 import love.yinlin.foundation.kv.KV
-import love.yinlin.media.lyrics.LyricsEngineConfig
-import love.yinlin.media.lyrics.LyricsEngineType
+import love.yinlin.foundation.media.lyrics.LyricsEngineConfig
+import love.yinlin.foundation.media.lyrics.LyricsEngineType
 
 @Stable
 class AppConfig(kv: KV) : Config(kv) {

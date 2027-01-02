@@ -31,7 +31,7 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.rachel.rhyme.RhymePlayResult
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.foundation.fs.File
-import love.yinlin.media.buildAudioPlayer
+import love.yinlin.foundation.media.buildAudioPlayer
 import kotlin.reflect.KClass
 
 @Stable

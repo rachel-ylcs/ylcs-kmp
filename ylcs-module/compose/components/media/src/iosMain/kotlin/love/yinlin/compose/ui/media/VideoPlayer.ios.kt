@@ -15,8 +15,8 @@ import love.yinlin.compose.ui.PlatformViewState
 import love.yinlin.coroutines.mainImmediateContext
 import love.yinlin.exception.catchingError
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.media.IOSAVPlayer
-import love.yinlin.media.IOSPlayerLifetime
+import love.yinlin.foundation.media.IOSAVPlayer
+import love.yinlin.foundation.media.IOSPlayerLifetime
 import platform.AVFoundation.*
 import platform.CoreGraphics.CGRectMake
 import platform.QuartzCore.CATransaction
