@@ -17,7 +17,6 @@ import love.yinlin.coroutines.ioContext
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
 import org.jetbrains.skia.*
-import org.jetbrains.skia.gpu.ganesh.recordingContext
 
 @Stable
 internal class PCVideoController(topBar: VideoActionBar.Factory, bottomBar: VideoActionBar.Factory) : VideoController(topBar, bottomBar) {
@@ -32,7 +31,7 @@ internal class PCVideoController(topBar: VideoActionBar.Factory, bottomBar: Vide
     private var frameVersion by mutableLongStateOf(0L)
     private var image: Image? = null
     private var imageSerial = -1L
-    private var imageContext: DirectContext? = null
+    private var imageContext: VideoRenderingContext? = null
     private val initialized = scope.async {
         error = catchingError { backend.init() }
     }
@@ -233,7 +232,7 @@ internal class PCVideoController(topBar: VideoActionBar.Factory, bottomBar: Vide
             drawIntoCanvas { output ->
                 val canvas = output.skiaCanvas
                 if (VideoNative.requiresRenderingContext) {
-                    val context = VideoNative.renderingContext(canvas.recordingContext)
+                    val context = VideoNative.renderingContext(canvas)
                     val request = backend.revision
                     val info = backend.withHandle(null) { VideoNative.info(it, request) }
                     if (info != null && (image == null || info.serial != imageSerial || context != imageContext)) {

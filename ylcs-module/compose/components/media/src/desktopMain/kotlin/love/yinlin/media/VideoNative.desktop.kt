@@ -28,10 +28,9 @@ internal actual object VideoNative {
         return if (readInfo(handle, revision, value)) VideoFrameInfo(value[0].toInt(), value[1].toInt(), value[2]) else null
     }
 
-    actual fun renderingContext(context: DirectContext?): DirectContext? = context
+    actual fun renderingContext(canvas: Canvas): VideoRenderingContext? = null
 
-    actual fun snapshot(handle: Long, revision: Long, context: DirectContext?, info: VideoFrameInfo): Image? =
-        rasterSnapshot(handle, revision, info)
+    actual fun snapshot(handle: Long, revision: Long, context: VideoRenderingContext?, info: VideoFrameInfo): Image? = rasterSnapshot(handle, revision, info)
 
     actual fun rasterSnapshot(handle: Long, revision: Long, info: VideoFrameInfo): Image? {
         val size = info.width.toLong() * info.height * 4L

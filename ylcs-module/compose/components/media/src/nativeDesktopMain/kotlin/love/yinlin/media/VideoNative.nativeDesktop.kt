@@ -10,6 +10,7 @@ import org.jetbrains.skia.*
 import org.jetbrains.skia.impl.getPtr
 import org.jetbrains.skia.impl.use
 import org.jetbrains.skia.gpu.ganesh.makeFromBackendRenderTarget
+import org.jetbrains.skia.gpu.ganesh.recordingContext
 import org.jetbrains.skiko.InternalSkikoApi
 
 internal actual object VideoNative {
@@ -24,10 +25,10 @@ internal actual object VideoNative {
         if (rachel_video_info(handle.toCPointer<CPointed>(), revision, value.ptr)) VideoFrameInfo(value.width, value.height, value.serial) else null
     }
 
-    actual fun renderingContext(context: DirectContext?): DirectContext? = context ?: nativeVideoGpuContext()
+    actual fun renderingContext(canvas: Canvas): VideoRenderingContext? = canvas.recordingContext ?: VideoGpuContext.native
 
-    actual fun snapshot(handle: Long, revision: Long, context: DirectContext?, info: VideoFrameInfo): Image? {
-        val rendering = renderingContext(context)
+    actual fun snapshot(handle: Long, revision: Long, context: VideoRenderingContext?, info: VideoFrameInfo): Image? {
+        val rendering = context ?: VideoGpuContext.native
         if (rendering != null) catchingNull { gpuSnapshot(handle, revision, rendering) }?.let { return it }
         return rasterSnapshot(handle, revision, info)
     }
@@ -75,5 +76,3 @@ internal actual object VideoNative {
         }
     }
 }
-
-internal expect fun nativeVideoGpuContext(): DirectContext?
