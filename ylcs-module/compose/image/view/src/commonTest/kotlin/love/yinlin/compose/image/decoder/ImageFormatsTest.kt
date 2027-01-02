@@ -338,7 +338,10 @@ class ImageFormatsTest {
 
     private fun runBitmapTest(block: suspend TestScope.() -> Unit) = runTest {
         // Android host tests run without the framework bitmap and video implementations.
-        if (platform != Platform.Android) block()
+        if (platform != Platform.Android) {
+            BitmapRuntime.await()
+            block()
+        }
     }
 
     private fun createLoader(
