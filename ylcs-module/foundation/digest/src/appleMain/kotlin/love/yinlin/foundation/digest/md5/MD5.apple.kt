@@ -9,7 +9,7 @@ import love.yinlin.foundation.digest.IncrementalDigest
 import love.yinlin.io.IncrementalSession
 import platform.CoreCrypto.*
 
-actual class MD5 actual constructor(private val half: Boolean): ByteDigest(), IncrementalDigest<ByteArray, ByteArray> {
+actual class MD5 actual constructor(private val half: Boolean) : ByteDigest(), IncrementalDigest<ByteArray, ByteArray> {
     actual constructor() : this(false)
 
     private class Session(private val half: Boolean) : DigestSession<ByteArray, ByteArray>() {

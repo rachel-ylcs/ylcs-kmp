@@ -19,7 +19,7 @@ internal class SvgGeometry(val width: Double, val height: Double) {
         internal fun svgFloat(value: Double): Float = value.toFloat().also { require(it.isFinite()) { "SVG coordinate is out of range" } }
 
         internal fun svgOffset(x: Double, y: Double): Offset = Offset(svgFloat(x), svgFloat(y))
-        
+
         internal fun svgRect(x: Double, y: Double, width: Double, height: Double): Rect = Rect(svgFloat(x), svgFloat(y), svgFloat(x + width), svgFloat(y + height))
 
         private fun pathNode(command: SvgPathCommand): PathNode = when (command) {
@@ -41,7 +41,7 @@ internal class SvgGeometry(val width: Double, val height: Double) {
             }
             SvgPathCommand.ClosePath -> PathNode.Close
         }
-        
+
         internal fun convertComposeMatrix(matrix: SvgMatrix): Matrix {
             val composeMatrix = Matrix()
             composeMatrix[0, 0] = svgFloat(matrix.a)
@@ -53,7 +53,7 @@ internal class SvgGeometry(val width: Double, val height: Double) {
             return composeMatrix
         }
     }
-    
+
     fun x(length: SvgLength): Double = resolve(length, width)
     fun y(length: SvgLength): Double = resolve(length, height)
     fun radius(length: SvgLength): Double = resolve(length, hypot(width, height) / sqrt(2.0))

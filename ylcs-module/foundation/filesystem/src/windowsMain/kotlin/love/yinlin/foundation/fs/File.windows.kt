@@ -2,7 +2,6 @@
 package love.yinlin.foundation.fs
 
 import kotlinx.cinterop.*
-import kotlinx.cinterop.get
 import kotlinx.datetime.LocalDateTime
 import kotlinx.io.bytestring.buildByteString
 import love.yinlin.bit.anyFlag
@@ -16,71 +15,6 @@ import love.yinlin.time.toLong
 import platform.posix.wmemcpy
 import platform.windows.*
 import platform.windows.interop.LINKFILE_HEADER
-
-/**
- * 标准目录
- */
-enum class StandardPath(val code: Int) {
-    Desktop(0x0000),
-    Documents(0x0005),
-    Music(0x000D),
-    Video(0x000E),
-    Fonts(0x0014),
-    AppData(0x001A),
-    Windows(0x0024),
-    System(0x0025),
-    ProgramFiles(0x0026),
-    Picture(0x0027),
-
-    Running(0x1211),
-    Temp(0x1213);
-
-    val path: String get() = memScoped {
-        val buffer = allocArray<UShortVar>(MAX_PATH)
-        when (this@StandardPath) {
-            Running -> GetModuleFileNameW(null, buffer, MAX_PATH.convert())
-            Temp -> GetTempPathW(MAX_PATH.convert(), buffer)
-            else -> SHGetSpecialFolderPathW(null, buffer, code, FALSE)
-        }
-        buffer.toKString()
-    }
-}
-
-
-/**
- * 驱动器操作
- */
-data class DriverInfo(
-    val name: File, // 驱动器路径
-    val totalSpace: Long, // 总空间 Byte
-    val freeSpace: Long, // 剩余空间 Byte
-) {
-    companion {
-        internal fun getDriversBitmap(): List<Char> {
-            var value = GetLogicalDrives()
-            val bm: MutableList<Char> = []
-            for (i in 0 ..< 26) {
-                if ((value and 1U) == 1U) bm += 'A' + i
-                value = value shr 1
-            }
-            return bm
-        }
-
-        val entries: List<DriverInfo> get() = memScoped {
-            getDriversBitmap().map { ch ->
-                val name = "$ch:"
-                val data = allocArray<UIntVar>(4)
-                GetDiskFreeSpaceW(name, data, data + 1, data + 2, data + 3)
-                val m = (data[1] * data[0]).toLong()
-                DriverInfo(
-                    name = File(name),
-                    totalSpace = data[3].toLong() * m,
-                    freeSpace = data[2].toLong() * m
-                )
-            }
-        }
-    }
-}
 
 private inline fun File.fileTime(block: (WIN32_FIND_DATAW) -> FILETIME): LocalDateTime? = memScoped {
     val data = alloc<WIN32_FIND_DATAW>()
@@ -175,8 +109,8 @@ val File.shortcutTarget: File? get() = memScoped {
 /**
  * 删除到回收站
  */
-fun deleteToRecycleBin(file: File): Boolean = memScoped {
-    val pathStr = file.path
+fun File.deleteToRecycleBin(): Boolean = memScoped {
+    val pathStr = path
     val length = pathStr.length
     val dst = allocArray<UShortVar>(length + 2)
     val shDelFile = alloc<SHFILEOPSTRUCTW>()

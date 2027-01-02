@@ -148,7 +148,7 @@ class LZ4(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
                 size += count
                 output.checkSize(size)
             }, { distance, count ->
-                if (distance !in 1..size) throw CompressionException.InvalidData("Invalid match distance")
+                if (distance !in 1 .. size) throw CompressionException.InvalidData("Invalid match distance")
                 if (count > Int.MAX_VALUE - size) throw CompressionException.OutputLimitExceeded("LZ4 output exceeds the supported size")
                 size += count
                 output.checkSize(size)

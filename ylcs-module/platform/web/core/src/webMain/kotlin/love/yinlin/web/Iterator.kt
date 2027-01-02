@@ -1,10 +1,6 @@
 package love.yinlin.web
 
-import kotlin.js.ExperimentalWasmJsInterop
-import kotlin.js.JsAny
-import kotlin.js.JsArray
-import kotlin.js.Promise
-import kotlin.js.js
+import kotlin.js.*
 
 @OptIn(ExperimentalWasmJsInterop::class)
 fun <R : JsAny?> collectIterator(value: JsAny): Promise<JsArray<R>> = js("""

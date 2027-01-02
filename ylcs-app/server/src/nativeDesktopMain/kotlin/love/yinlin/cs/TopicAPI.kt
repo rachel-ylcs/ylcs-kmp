@@ -13,7 +13,6 @@ import love.yinlin.data.rachel.topic.SubComment
 import love.yinlin.data.rachel.topic.Topic
 import love.yinlin.data.rachel.topic.TopicDetails
 import love.yinlin.serialization.Int
-import love.yinlin.serialization.to
 
 private const val MAX_TOPIC_CONTENT_LENGTH = 16 * 1024
 private const val MAX_TOPIC_COMMENT_LENGTH = 8 * 1024

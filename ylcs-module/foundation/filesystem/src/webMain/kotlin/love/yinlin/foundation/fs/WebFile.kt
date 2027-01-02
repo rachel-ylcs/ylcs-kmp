@@ -7,63 +7,19 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.io.IOException
 import kotlinx.io.RawSink
 import kotlinx.io.RawSource
-import kotlinx.io.Sink
-import kotlinx.io.Source
-import kotlinx.io.buffered
 import kotlinx.io.files.FileMetadata
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.catchingError
 import love.yinlin.io.ArrayBufferSource
 import love.yinlin.io.WebFileSink
-import love.yinlin.lang.asArray
 import love.yinlin.lang.then
 import love.yinlin.platform.unsupportedPlatform
 import love.yinlin.web.binary.readArrayBuffer
 import love.yinlin.web.browser.tryMoveTo
-import love.yinlin.web.collectIterator
-import love.yinlin.web.jsDictionary
 import love.yinlin.web.nullOnDomException
 import org.w3c.filesystem.FileSystemDirectoryHandle
 import org.w3c.filesystem.FileSystemFileHandle
-import org.w3c.filesystem.FileSystemWritableFileStream
 import kotlin.js.*
-
-private fun createOption(): JsAny = jsDictionary { this["create"] = true }
-private fun recursiveOption(): JsAny = jsDictionary { this["recursive"] = true }
-private fun writeOption(append: Boolean): JsAny = jsDictionary {
-    this["keepExistingData"] = append
-    this["mode"] = "exclusive"
-}
-
-suspend fun org.w3c.files.File.openSource(): Source = ArrayBufferSource(readArrayBuffer().await()).buffered()
-
-private suspend fun FileSystemDirectoryHandle.directory(name: String): FileSystemDirectoryHandle? = getDirectoryHandle(name).nullOnDomException("NotFoundError", "TypeMismatchError").await()
-
-private suspend fun FileSystemDirectoryHandle.file(name: String): FileSystemFileHandle? = getFileHandle(name).nullOnDomException("NotFoundError", "TypeMismatchError").await()
-
-private suspend fun FileSystemDirectoryHandle.names(): List<String> = collectIterator<JsString>(keys()).await().asArray.asList()
-
-private suspend fun FileSystemFileHandle.openWritable(append: Boolean = false): FileSystemWritableFileStream {
-    val stream = Coroutines.wait {
-        createWritable(writeOption(append)).await()
-    }
-
-    return try {
-        currentCoroutineContext().ensureActive()
-        if (append) {
-            val _ = stream.seek(getFile().await().size.toDouble()).await()
-        }
-        stream
-    }
-    catch (error: Throwable) {
-        stream.abortAfter(error)
-        throw error
-    }
-}
-
-private suspend fun FileSystemWritableFileStream.abortAfter(error: Throwable) = Coroutines.wait {
-    catchingError { abort().await() }?.let { error.addSuppressed(it) }
-}
 
 internal class WebFile private constructor(private val uri: String, private val segments: List<String>) : File() {
     companion {
@@ -90,7 +46,7 @@ internal class WebFile private constructor(private val uri: String, private val 
     }
 
     private suspend fun resolve(parts: List<String>): FileSystemDirectoryHandle? {
-        var directory = openOpfs().await()
+        var directory = PlatformFileSystem.openOPFS()
 
         for (part in parts) directory = directory.directory(part) ?: return null
 
@@ -133,7 +89,7 @@ internal class WebFile private constructor(private val uri: String, private val 
     override fun deleteSync(): Unit = unsupportedPlatform()
 
     override suspend fun mkdir(): Unit = Coroutines.io {
-        var directory = openOpfs().await()
+        var directory = PlatformFileSystem.openOPFS()
 
         for (part in segments) directory = directory.getDirectoryHandle(part, createOption()).await()
     }
@@ -265,12 +221,4 @@ internal class WebFile private constructor(private val uri: String, private val 
     }
 
     override fun listSync(): List<File> = unsupportedPlatform()
-}
-
-suspend fun File.browserSnapshot(): org.w3c.files.File? = Coroutines.io {
-    (this@browserSnapshot as? WebFile)?.snapshot()
-}
-
-suspend fun FileSystemFileHandle.write(block: suspend (Sink) -> Unit) = Coroutines.io {
-    File.writeFileSink(WebFileSink(openWritable()), block)
 }

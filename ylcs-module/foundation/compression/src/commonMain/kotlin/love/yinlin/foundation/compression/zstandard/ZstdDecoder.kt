@@ -702,7 +702,7 @@ internal object ZstdDecoder {
                 literalPosition += literalLength
             }
 
-            if (offset !in 1..windowSize) throw CompressionException.InvalidData("Invalid Zstandard match offset")
+            if (offset !in 1 .. windowSize) throw CompressionException.InvalidData("Invalid Zstandard match offset")
             val producedInFrame = output.position - frameStart
             if (offset > producedInFrame) throw CompressionException.InvalidData("Zstandard match offset exceeds decoded history")
             output.copyMatch(offset.toInt(), matchLength, frameHistoryStart)

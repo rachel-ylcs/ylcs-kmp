@@ -63,7 +63,7 @@ class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
         if (input.readOrEnd() >= 0) throw CompressionException.InvalidData("Trailing data after Zlib stream", offset = end)
     }
 
-    override fun newCompressor(output: Sink): IncrementalSession<ByteArray, Unit>{
+    override fun newCompressor(output: Sink): IncrementalSession<ByteArray, Unit> {
         val adler32 = Adler32()
         return deflate.newWrappedCompressor(
             output,

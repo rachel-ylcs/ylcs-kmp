@@ -6,7 +6,6 @@ import love.yinlin.cs.mysql.values
 import love.yinlin.data.rachel.profile.UserPrivilege
 import love.yinlin.data.rachel.song.Song
 import love.yinlin.data.rachel.song.SongComment
-import love.yinlin.serialization.to
 
 fun ServerScope.songAPI() {
     ApiSongGetSongLibrary.response {
