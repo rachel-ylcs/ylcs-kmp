@@ -1,9 +1,11 @@
 package love.yinlin.compose.platform
 
 import androidx.compose.ui.platform.InspectorInfo
+import androidx.compose.ui.platform.ValueElementSequence
 
-class InspectorScope @PublishedApi internal constructor(info: InspectorInfo) {
-    val properties = info.properties
+inline value class InspectorScope private constructor(private val properties: ValueElementSequence) {
+    @PublishedApi internal constructor(info: InspectorInfo) : this(info.properties)
+
     infix fun String.bind(value: Any?) {
         properties[this] = value
     }

@@ -6,17 +6,16 @@ import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 import kotlinx.coroutines.sync.Semaphore as SyncSemaphore
 
-class Semaphore(permits: Int, acquiredPermits: Int = 0) {
-    @PublishedApi
-    internal val obj = SyncSemaphore(permits, acquiredPermits)
+inline value class Semaphore private constructor(@PublishedApi internal val delegate: SyncSemaphore) {
+    constructor(permits: Int, acquiredPermits: Int = 0) : this(SyncSemaphore(permits, acquiredPermits))
 
-    val availablePermits: Int get() = obj.availablePermits
+    val availablePermits: Int get() = delegate.availablePermits
 
-    suspend fun acquire() = obj.acquire()
+    suspend fun acquire() = delegate.acquire()
 
-    fun tryAcquire(): Boolean = obj.tryAcquire()
+    fun tryAcquire(): Boolean = delegate.tryAcquire()
 
-    fun release() = obj.release()
+    fun release() = delegate.release()
 
     @OptIn(ExperimentalContracts::class)
     suspend inline fun <T> withPermit(action: () -> T): T {
@@ -24,7 +23,8 @@ class Semaphore(permits: Int, acquiredPermits: Int = 0) {
             callsInPlace(action, InvocationKind.EXACTLY_ONCE)
         }
 
-        obj.acquire()
-        return cleaning(action, obj::release)
+        delegate.acquire()
+
+        return cleaning(action, delegate::release)
     }
 }

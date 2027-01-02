@@ -4,7 +4,7 @@ package love.yinlin.platform.harmony.core
 import kotlinx.cinterop.*
 import platform.harmony.graphics.*
 
-class HarmonyNativeWindowBuffer internal constructor(internal val handle: CPointer<OHNativeWindowBuffer>) {
+inline value class HarmonyNativeWindowBuffer internal constructor(internal val handle: CPointer<OHNativeWindowBuffer>) {
     val address: Long get() = handle.rawValue.toLong()
 
     fun getBufferHandleFromNative(): Long? = OH_NativeWindow_GetBufferHandleFromNative(handle)?.rawValue?.toLong()

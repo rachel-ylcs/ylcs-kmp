@@ -6,7 +6,7 @@ import love.yinlin.platform.harmony.interop.HarmonyIPCParcelType
 import love.yinlin.platform.harmony.interop.rachel_harmony_delete_metadata
 import platform.harmony.graphics.*
 
-class HarmonyNativeWindow private constructor(private val handle: COpaquePointer) {
+inline value class HarmonyNativeWindow private constructor(private val handle: COpaquePointer) {
     data class Request(val buffer: HarmonyNativeWindowBuffer, val fence: Int)
 
     data class LastFlushed(val buffer: HarmonyNativeWindowBuffer, val fence: Int, val matrix: FloatArray) {

@@ -5,9 +5,8 @@ import kotlinx.coroutines.internal.SynchronizedObject
 import kotlinx.coroutines.internal.synchronized as sync
 
 @OptIn(InternalCoroutinesApi::class)
-class Lock {
-    @PublishedApi
-    internal val obj = SynchronizedObject()
+inline value class Lock private constructor(@PublishedApi internal val delegate: SynchronizedObject) {
+    constructor() : this(SynchronizedObject())
 
-    inline fun <R> synchronized(block: () -> R) = sync(obj, block)
+    inline fun <R> synchronized(block: () -> R) = sync(delegate, block)
 }

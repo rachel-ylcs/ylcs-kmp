@@ -51,8 +51,8 @@ fun FastFixedText(
 }
 
 @Stable
-data class FastTextResult(internal val delegate: TextLayoutResult) {
-    val size: Size = delegate.size.toSize()
+inline value class FastTextResult(internal val delegate: TextLayoutResult) {
+    val size: Size get() = delegate.size.toSize()
     val width: Float get() = size.width
     val height: Float get() = size.height
 }

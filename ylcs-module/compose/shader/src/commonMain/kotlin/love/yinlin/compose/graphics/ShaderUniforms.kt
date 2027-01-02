@@ -1,7 +1,7 @@
 package love.yinlin.compose.graphics
 
-class ShaderUniforms internal constructor() {
-    private val values = mutableMapOf<String, ShaderUniform>()
+inline value class ShaderUniforms private constructor(private val values: MutableMap<String, ShaderUniform>) {
+    internal constructor() : this(mutableMapOf<String, ShaderUniform>())
 
     fun float(name: String, value: Float) = put(name, [value])
     fun float2(name: String, x: Float, y: Float) = put(name, [x, y])

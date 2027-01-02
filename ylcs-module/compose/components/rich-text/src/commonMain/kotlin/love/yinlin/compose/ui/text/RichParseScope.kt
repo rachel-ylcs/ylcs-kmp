@@ -12,9 +12,7 @@ import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
 @Stable
-class RichParseScope(
-    private val converters: Map<String, RichConverter>
-) {
+inline value class RichParseScope(private val converters: Map<String, RichConverter>) {
     @OptIn(ExperimentalContracts::class, ExperimentalExtendedContracts::class)
     @Suppress("RETURN_VALUE_NOT_USED")
     inline fun <reified T : JsonElement> JsonElement.cast(block: () -> Unit) {

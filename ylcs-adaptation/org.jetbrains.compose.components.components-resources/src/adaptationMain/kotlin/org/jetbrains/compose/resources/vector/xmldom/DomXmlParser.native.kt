@@ -212,7 +212,7 @@ private class SimpleXmlParser(private val source: String) {
     private fun malformed(message: String): Nothing = throw MalformedXMLException("$message at character $index")
 }
 
-private class SimpleNodeList(private val nodes: List<Node>) : NodeList {
+private inline value class SimpleNodeList(private val nodes: List<Node>) : NodeList {
     override fun item(i: Int): Node = nodes[i]
 
     override val length: Int get() = nodes.size

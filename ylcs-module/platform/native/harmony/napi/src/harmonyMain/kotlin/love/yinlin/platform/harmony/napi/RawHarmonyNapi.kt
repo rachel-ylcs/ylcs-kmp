@@ -5,7 +5,7 @@ import platform.harmony.napi.*
 import platform.harmony.napi.napi_valuetype.*
 import kotlinx.cinterop.*
 
-internal class RawHarmonyNapi(val env: napi_env) {
+internal inline value class RawHarmonyNapi(val env: napi_env) {
     fun checkStatus(status: napi_status) {
         if (status == napi_ok) return
         val detail = if (status == napi_pending_exception) memScoped {

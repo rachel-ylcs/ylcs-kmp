@@ -1,10 +1,24 @@
 package love.yinlin.compose.image.core
 
+import androidx.compose.ui.unit.IntSize
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
 class ImageSizeTest {
+    @Test
+    fun preservesFullWidthAndHeightWhenPacked() {
+        val size = ImageSize(Int.MAX_VALUE, Int.MAX_VALUE - 1)
+
+        assertEquals(Int.MAX_VALUE, size.width)
+        assertEquals(Int.MAX_VALUE - 1, size.height)
+        assertEquals(Int.MAX_VALUE.toLong() * (Int.MAX_VALUE - 1), size.pixels)
+        assertEquals(size, ImageSize(IntSize(Int.MAX_VALUE, Int.MAX_VALUE - 1)))
+        assertEquals(ImageSize(1, Int.MAX_VALUE - 1), size.copy(width = 1))
+        assertFailsWith<IllegalArgumentException> { ImageSize(-1, 1) }
+        assertFailsWith<IllegalArgumentException> { ImageSize(1, -1) }
+    }
+
     @Test
     fun samplesToFitOrFillWithoutUpscaling() {
         val source = ImageSize(800, 400)

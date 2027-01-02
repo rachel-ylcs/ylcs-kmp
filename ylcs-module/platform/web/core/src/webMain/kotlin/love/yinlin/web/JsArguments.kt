@@ -1,7 +1,7 @@
 package love.yinlin.web
 
 @OptIn(ExperimentalWasmJsInterop::class)
-class JsArguments internal constructor(internal val value: JsArray<JsAny?>) {
+inline value class JsArguments internal constructor(internal val value: JsArray<JsAny?>) {
     fun add(value: JsAny?) = push(value)
     fun add(value: String) = push(stringValue(value))
     fun add(value: Boolean) = push(booleanValue(value))

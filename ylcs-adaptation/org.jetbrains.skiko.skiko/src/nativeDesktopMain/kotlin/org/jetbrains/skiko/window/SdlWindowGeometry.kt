@@ -3,7 +3,7 @@ package org.jetbrains.skiko.window
 import kotlinx.cinterop.*
 import org.jetbrains.skiko.internal.sdl.*
 
-internal class SdlWindowGeometry(val window: COpaquePointer) {
+internal inline value class SdlWindowGeometry(val window: COpaquePointer) {
     val isShowing: Boolean get() = RachelSDL_IsWindowShowing(window)
     val width: Int get() = memScoped {
         val size = alloc<IntVar>()

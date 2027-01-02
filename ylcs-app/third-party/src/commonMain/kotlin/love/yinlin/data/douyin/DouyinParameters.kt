@@ -5,7 +5,7 @@ import io.ktor.http.formUrlEncode
 import kotlin.collections.plus
 
 @Stable
-class DouyinParameters(private val items: List<Pair<String, String>>) {
+inline value class DouyinParameters(private val items: List<Pair<String, String>>) {
     companion {
         val Common = DouyinParameters([
             "device_platform" to "webapp",

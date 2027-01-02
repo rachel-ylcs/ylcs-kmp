@@ -8,7 +8,7 @@ import love.yinlin.platform.harmony.interop.rachel_harmony_set_dma_buffer_name
 import platform.harmony.graphics.*
 
 @OptIn(ExperimentalForeignApi::class)
-class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNativeBufferHandle) {
+inline value class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNativeBufferHandle) {
     data class Config(val width: Int, val height: Int, val format: Int, val usage: Int, val stride: Int) {
         val isRgba8888: Boolean get() = format == NATIVEBUFFER_PIXEL_FMT_RGBA_8888.toInt()
     }

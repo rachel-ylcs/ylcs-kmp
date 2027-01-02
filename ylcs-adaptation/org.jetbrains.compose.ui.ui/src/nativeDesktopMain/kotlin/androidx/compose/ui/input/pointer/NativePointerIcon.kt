@@ -4,7 +4,7 @@ import androidx.compose.runtime.Stable
 import org.jetbrains.skiko.window.NativeWindowCursor
 
 @Stable
-internal data class NativePointerIcon(val cursor: NativeWindowCursor) : PointerIcon
+internal inline value class NativePointerIcon(val cursor: NativeWindowCursor) : PointerIcon
 
 internal actual val pointerIconDefault: PointerIcon = NativePointerIcon(NativeWindowCursor.DEFAULT)
 internal actual val pointerIconCrosshair: PointerIcon = NativePointerIcon(NativeWindowCursor.CROSSHAIR)

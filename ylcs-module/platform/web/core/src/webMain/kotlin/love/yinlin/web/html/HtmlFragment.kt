@@ -22,7 +22,7 @@ private fun parseFragment(document: Document, context: Element?, markup: String)
     }
 """)
 
-class HtmlFragment internal constructor(private val children: List<HtmlNode>) {
+inline value class HtmlFragment internal constructor(private val children: List<HtmlNode>) {
     companion {
         private val newlineSensitiveTags: Set<String> = ["pre", "textarea", "listing"]
 

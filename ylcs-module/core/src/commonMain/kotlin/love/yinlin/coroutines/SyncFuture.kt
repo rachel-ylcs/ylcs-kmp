@@ -5,7 +5,7 @@ import kotlinx.coroutines.InternalCoroutinesApi
 import love.yinlin.exception.catchingError
 
 @OptIn(InternalCoroutinesApi::class)
-class SyncFuture<T>(private val continuation: CancellableContinuation<T?>) {
+inline value class SyncFuture<T>(private val continuation: CancellableContinuation<T?>) {
     fun send(result: T?) {
         val token = continuation.tryResume(result) ?: return
         continuation.completeResume(token)

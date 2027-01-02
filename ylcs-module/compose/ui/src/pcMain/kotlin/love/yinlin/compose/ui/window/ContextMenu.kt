@@ -46,8 +46,8 @@ data class ContextMenuItem(
 )
 
 @Stable
-class ContextMenuScope {
-    private val menus: MutableList<ContextMenuItem> = []
+inline value class ContextMenuScope private constructor(private val menus: MutableList<ContextMenuItem>) {
+    constructor() : this([])
 
     fun item(text: String, enabled: Boolean = true, icon: ImageVector? = null, onClick: () -> Unit) {
         menus += ContextMenuItem(text, enabled, onClick, icon)

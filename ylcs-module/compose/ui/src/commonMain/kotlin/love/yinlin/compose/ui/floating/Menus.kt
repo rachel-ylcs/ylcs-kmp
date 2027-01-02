@@ -21,7 +21,7 @@ import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.ui.text.TextIconAdapter
 
 @Stable
-class MenuScope(val onClose: () -> Unit) {
+inline value class MenuScope(val onClose: () -> Unit) {
     @Composable
     fun Menu(text: String? = null, icon: ImageVector? = null, enabled: Boolean = true, onClick: (() -> Unit)? = null) {
         val contentColor = if (enabled) LocalColor.current else Theme.color.disabledContent
