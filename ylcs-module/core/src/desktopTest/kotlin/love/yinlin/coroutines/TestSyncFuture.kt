@@ -9,6 +9,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.Future
 import java.util.concurrent.TimeUnit
 import kotlin.test.Test
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class TestSyncFuture {
@@ -40,13 +41,14 @@ class TestSyncFuture {
 
     @Test
     fun lateCallbacksPreserveCancellation() = runTest {
-        lateinit var future: SyncFuture<Int>
+        var future: SyncFuture<Int>? = null
         val task = async(start = CoroutineStart.UNDISPATCHED) {
             Coroutines.sync { future = it }
         }
         task.cancel()
-        future.send(1)
-        future.send()
+        val callback = assertNotNull(future)
+        callback.send(1)
+        callback.send()
         task.join()
         assertTrue(task.isCancelled)
     }

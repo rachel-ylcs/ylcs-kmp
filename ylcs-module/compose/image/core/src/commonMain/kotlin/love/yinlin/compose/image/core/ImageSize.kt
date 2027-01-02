@@ -2,26 +2,22 @@ package love.yinlin.compose.image.core
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.unit.IntSize
-import love.yinlin.bit.highInt
-import love.yinlin.bit.lowInt
-import love.yinlin.bit.pack
 import kotlin.math.sqrt
 
 @Stable
-inline value class ImageSize private constructor(private val packedValue: Long) {
-    val width: Int get() = packedValue.highInt
-    val height: Int get() = packedValue.lowInt
+inline value class ImageSize(private val size: IntSize) {
+    val width: Int get() = size.width
+    val height: Int get() = size.height
 
     init {
         require(width > 0 && height > 0) { "Invalid image dimensions" }
     }
 
-    constructor(width: Int, height: Int) : this(width pack height)
-    constructor(size: IntSize) : this(size.width, size.height)
+    constructor(width: Int, height: Int) : this(IntSize(width, height))
 
     val pixels: Long get() = width.toLong() * height
 
-    val asIntSize: IntSize get() = IntSize(width, height)
+    val asIntSize: IntSize get() = size
 
     fun copy(width: Int = this.width, height: Int = this.height): ImageSize = ImageSize(width, height)
 
