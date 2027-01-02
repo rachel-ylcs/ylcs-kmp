@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run a Gradle command and retry it up to twice on transient download failures
-# or when a missing plugin marker can be found in a configured public repository.
+# or when a missing plugin marker or dependency is available in a public repository.
 #
 # Usage: bash .github/scripts/gradle_retry.sh ./gradlew <tasks...>
 #
@@ -59,6 +59,18 @@ retry_missing_plugin() {
   return "$retryable"
 }
 
+retry_missing_maven_dependency() {
+  local group artifact version url code
+  while IFS=: read -r group artifact version; do
+    url="https://repo.maven.apache.org/maven2/${group//./\/}/$artifact/$version/$artifact-$version.pom"
+    grep -Fq -- "$url" "$log" || continue
+    code=$(curl -q --silent --connect-timeout 5 --max-time 10 --output /dev/null --write-out '%{http_code}' "$url") || code=000
+    echo "Gradle dependency $group:$artifact:$version in Maven Central: HTTP $code"
+    [[ "$code" == 200 ]] && return 0
+  done < <(sed -nE 's/.*Could not find ([A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+:[A-Za-z0-9_.+-]+)\.[[:space:]]*$/\1/p' "$log" | sort -u)
+  return 1
+}
+
 attempt() {
   local label="$1"
   shift
@@ -97,6 +109,9 @@ for ((attempt_number = 1; attempt_number <= max_attempts; attempt_number++)); do
       # A published marker can still have a cached missing entry after a failed resolve.
       retry_args=(--refresh-dependencies)
     fi
+  elif retry_missing_maven_dependency; then
+    reason='Gradle could not resolve a dependency whose POM is available in Maven Central.'
+    retry_args=(--refresh-dependencies)
   else
     echo '::error::Gradle failure did not qualify for a retry.'
     exit "$status"

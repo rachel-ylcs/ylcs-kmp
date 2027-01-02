@@ -74,6 +74,16 @@ runs:
           choco install ninja --yes --no-progress
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         }
+    - name: Configure CMake TLS certificates on Windows
+      if: ${{ runner.os == 'Windows' && inputs.tools == 'true' }}
+      shell: pwsh
+      run: |
+        $caBundle = git config --system --path --get http.sslCAInfo
+        if (-not $caBundle -or -not (Test-Path -LiteralPath $caBundle -PathType Leaf)) {
+          $caBundle = Join-Path (git --exec-path) '../../etc/ssl/certs/ca-bundle.crt'
+        }
+        $caBundle = (Resolve-Path -LiteralPath $caBundle).Path
+        "CMAKE_TLS_CAINFO=$caBundle" >> $env:GITHUB_ENV
     - name: Configure the macOS Native toolchain
       if: ${{ runner.os == 'macOS' && inputs.tools == 'true' }}
       shell: bash
