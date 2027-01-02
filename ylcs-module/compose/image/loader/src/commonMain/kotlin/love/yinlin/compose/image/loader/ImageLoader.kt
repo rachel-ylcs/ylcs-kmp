@@ -2,10 +2,9 @@ package love.yinlin.compose.image.loader
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import love.yinlin.concurrent.Lock
 import love.yinlin.concurrent.Mutex
+import love.yinlin.concurrent.Semaphore
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.ioContext
 import love.yinlin.coroutines.cpuContext

@@ -3,9 +3,8 @@ package love.yinlin.compose.image.decoder
 import android.graphics.drawable.AnimatedImageDrawable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import love.yinlin.compose.image.data.ImageAnimationData
+import love.yinlin.concurrent.Semaphore
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.compose.image.core.AndroidDrawableDecoder
 
