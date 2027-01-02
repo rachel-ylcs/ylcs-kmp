@@ -1,0 +1,51 @@
+name: Landpage
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'landpage*'
+  workflow_call:
+
+concurrency:
+  group: workflow-landpage-${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  package-landpage:
+    name: Package Landpage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - uses: actions/cache@v6
+        with:
+          key: mkdocs-landpage-pip-${{ runner.os }}-${{ hashFiles('ylcs-docs/landpage/mkdocs.yml', 'ylcs-docs/hooks.py') }}
+          path: ~/.cache/pip
+          restore-keys: mkdocs-landpage-pip-${{ runner.os }}-
+
+      - name: Install MkDocs
+        run: |
+          pip install mkdocs-material
+          pip install jieba
+
+      - name: Build
+        run: mkdocs build --strict --clean -f ylcs-docs/landpage/mkdocs.yml
+
+      - name: Package
+        run: |
+          mkdir -p outputs
+          cd ylcs-docs/landpage/site
+          zip -r "$GITHUB_WORKSPACE/outputs/landpage.zip" .
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: ylcs-landpage
+          path: outputs/landpage.zip
+          archive: false
